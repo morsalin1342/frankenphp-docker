@@ -53,7 +53,7 @@ Compiled into PHP itself or shipped with it by the official base image. They can
 
 ## Installed extensions
 
-Added to the official image with [`install-php-extensions`](https://github.com/mlocati/docker-php-extension-installer), release 2.13.2. The list is [`data/installable-extensions`](data/installable-extensions); [`data/supported-extensions`](data/supported-extensions) records which PHP versions each extension supports (taken from that installer release). Each one is enabled by a file named `docker-php-ext-<name>.ini` or `xx-php-ext-<name>.ini` in `/usr/local/etc/php/conf.d/`.
+Added to the official image with [`install-php-extensions`](https://github.com/mlocati/docker-php-extension-installer), release 2.13.4. The list is [`data/installable-extensions`](data/installable-extensions); [`data/supported-extensions`](data/supported-extensions) records which PHP versions each extension supports (taken from that installer release). Each one is enabled by a file named `docker-php-ext-<name>.ini` or `xx-php-ext-<name>.ini` in `/usr/local/etc/php/conf.d/`.
 
 | Extension | Version | What it does |
 |---|---|---|
@@ -145,9 +145,9 @@ These are absent from the images; add them in your own image if you need them.
 | Tool | Version | Notes |
 |---|---|---|
 | PHP | 8.5.13 (ZTS) | The tag selects the version: 8.2, 8.3, 8.4 or 8.5. |
-| Composer | 2.11.2 |  |
+| Composer | 2.11.3 |  |
 | WP-CLI | 2.12.0 | A pinned release, checked against its published SHA-256 at build time (`WP_CLI_VERSION`, `WP_CLI_SHA256`). |
-| Node.js / npm | 24.22.3 / 12.2.3 | From NodeSource's apt repository (the repository key is checked against a pinned fingerprint), exact package set by `NODE_PACKAGE_VERSION` within the `NODE_VERSION` line (default 24); npm pinned by `NPM_VERSION`. |
+| Node.js / npm | 24.23.0 / 12.2.3 | From NodeSource's apt repository (the repository key is checked against a pinned fingerprint), exact package set by `NODE_PACKAGE_VERSION` within the `NODE_VERSION` line (default 24); npm pinned by `NPM_VERSION`. |
 | MariaDB client | 12.3.4 | From MariaDB's own apt repository (series set by `MARIADB_SERIES`; the repository key is checked against a pinned fingerprint). The `mysql`, `mysqldump`, `mysqlcheck`, `mysqladmin`, `mysqlimport` and `mysqlshow` commands are small wrappers for the `mariadb*` tools, which run under their own names so that no "Deprecated program name" notice is printed. There is no MySQL client. |
 | ImageMagick | 7.1.1-43 |  |
 | ffmpeg | 7.1.5 |  |
@@ -173,7 +173,7 @@ The `frankenphp` binary is a custom build made with `xcaddy` (Go build tags `nob
 | `http.handlers.defender` | 0.10.2 | IP and range blocking |
 | `http.handlers.rate_limit` | 0.1.0 | Rate limiting |
 | `http.encoders.br` (cbrotli) | 1.0.1 | Brotli responses |
-| `dns.providers.azure` | 0.6.0 | DNS-01 ACME challenges |
+| `dns.providers.azure` | 0.7.0 | DNS-01 ACME challenges |
 | `dns.providers.cloudflare` | 0.2.4 | DNS-01 ACME challenges |
 | `dns.providers.digitalocean` | 0.0.0-20250606074528 | DNS-01 ACME challenges |
 | `dns.providers.googleclouddns` | 1.1.0 | DNS-01 ACME challenges |
@@ -189,7 +189,7 @@ List them in any image with `frankenphp list-modules --versions`.
 | `PHP_VERSION` | `8.4` | PHP branch: 8.2, 8.3, 8.4 or 8.5 |
 | `DEBIAN_RELEASE` | `trixie` | `trixie` (the only one built) or `bookworm` for a PHP version without a trixie base image |
 | `NODE_VERSION` | `24` | Node.js major version (the NodeSource repository `node_<major>.x`) |
-| `NODE_PACKAGE_VERSION` | `24.22.3-1nodesource1` | Exact NodeSource `nodejs` package; change it with `NODE_VERSION` |
+| `NODE_PACKAGE_VERSION` | `24.23.0-1nodesource1` | Exact NodeSource `nodejs` package; change it with `NODE_VERSION` |
 | `NODE_KEY_FPR` | pinned | Expected fingerprint of NodeSource's repository signing key |
 | `NPM_VERSION` | `12.2.3` | npm release that replaces the one bundled with Node.js |
 | `MARIADB_SERIES` | `12.3` | MariaDB client series |
