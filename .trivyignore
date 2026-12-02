@@ -14,4 +14,10 @@
 #
 #   CVE-YYYY-NNNNN exp:YYYY-MM-DD
 #
-# There are no waivers at present.
+
+# Reason: npm 12.2.3, the latest release, bundles node-tar 7.5.22, which has a
+# denial-of-service bug in synchronous extraction (GHSA-25mm-r35j-6hgm). It is
+# fixed only in tar 8.0.0, and no npm release uses tar 8 yet. Remove this when
+# NPM_VERSION moves to an npm release that bundles tar 8.
+# Expires: 2026-12-16
+CVE-2026-140252 exp:2026-12-16
