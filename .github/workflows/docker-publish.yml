@@ -124,6 +124,10 @@ jobs:
           # so the OS package upgrade really runs again, and pull the base image again.
           no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
           pull: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          # Every other run (pull requests and pushes) still rebuilds the `runner` stage,
+          # so its OS package upgrade picks up security fixes published after the
+          # cached layer was built. The earlier stages stay cached.
+          no-cache-filters: runner
           # Pass the PHP version from the matrix as a build argument.
           build-args: |
             PHP_VERSION=${{ matrix.php_version }}
