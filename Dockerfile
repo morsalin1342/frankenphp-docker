@@ -2,8 +2,8 @@
 ARG PHP_VERSION=8.4
 # Use a build-time argument to specify the Node.js version. Defaulting to 24.
 ARG NODE_VERSION=24
-# Exact NodeSource package of that Node.js line (24.22.3, the 2026-11-10 security release; NodeSource node_24.x, 2026-11-22).
-ARG NODE_PACKAGE_VERSION=24.22.3-1nodesource1
+# Exact NodeSource package of that Node.js line (24.23.0, 2026-11-30; NodeSource node_24.x, 2026-11-30).
+ARG NODE_PACKAGE_VERSION=24.23.0-1nodesource1
 # Fingerprint of the NodeSource repository signing key (deb.nodesource.com/gpgkey/nodesource-repo.gpg.key).
 ARG NODE_KEY_FPR=6F71F525282841EEDAF851B42F59B5F99B1BE0B4
 # npm replaces the one bundled with Node: npm 11.19.1 (Node 24.22.3) bundles brace-expansion
@@ -83,7 +83,7 @@ RUN CGO_ENABLED=1 \
         --with github.com/mholt/caddy-ratelimit@v0.1.0 \
         --with github.com/dunglas/caddy-cbrotli@v1.0.1 \
         --with github.com/caddy-dns/vultr@v0.0.0-20250723121531-55bf3e9768be \
-        --with github.com/caddy-dns/azure@v0.6.0 \
+        --with github.com/caddy-dns/azure@v0.7.0 \
         --with github.com/caddy-dns/googleclouddns@v1.1.0 \
         --with github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106 \
         --with github.com/caddy-dns/cloudflare@v0.2.4 \
@@ -195,7 +195,7 @@ RUN set -eux; \
 # ==> 4. Install PHP Extensions <==
 # install-php-extensions from a pinned release of mlocati/docker-php-extension-installer.
 # The workflow reads this tag to fetch the same release's data/supported-extensions.
-COPY --from=ghcr.io/mlocati/php-extension-installer:2.13.2@sha256:4fd45396c16685266d32bf147a24ecd5e81029d3820295895bf4a90131190ac9 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de /usr/bin/install-php-extensions /usr/local/bin/
 COPY scripts/install-extensions.sh /usr/local/bin/
 COPY data/installable-extensions /tmp/
 COPY data/supported-extensions /tmp/
@@ -205,7 +205,7 @@ RUN chmod +x /usr/local/bin/install-extensions.sh && \
 
 # ==> 5. Install Global PHP Tools <==
 # Composer from the official image, pinned to a release and its index digest.
-COPY --from=composer:2.11.2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 /usr/bin/composer /usr/local/bin/composer
 # (a pinned release, verified against its published SHA-256)
 RUN set -eux; \
     curl -fsSL -o /usr/local/bin/wp "https://github.com/wp-cli/wp-cli/releases/download/v${WP_CLI_VERSION}/wp-cli-${WP_CLI_VERSION}.phar"; \
